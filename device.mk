@@ -43,6 +43,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek \
     hardware/mediatek/libaedv \
     hardware/mediatek/libmtkperf_client \
+    hardware/mediatek/wlan/wifi_hal \
     hardware/xiaomi
 
 # VINTF
@@ -182,7 +183,7 @@ PRODUCT_COPY_FILES += \
 # Graphics
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.3-service \
-    android.hardware.memtrack-service.mediatek-mali
+    android.hardware.memtrack-service.mediatek
 
 # Health
 PRODUCT_PACKAGES += \
@@ -213,6 +214,8 @@ PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
 
 # Media
+# The MTK Codec2 service was removed from LineageOS hardware/mediatek in 24.0;
+# it is built from device/xiaomi/fleur/codec2 (ported from hardware/mediatek 23.2).
 $(call soong_config_set_bool,android_hardware_mediatek_codec2,link_v33_libstagefright_foundation,true)
 
 PRODUCT_PACKAGES += \
@@ -344,13 +347,14 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator.service.fleur
 
 # WiFi
-$(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
-
+# hardware/mediatek 24.0 replaced the libwifi-hal-wrapper helper with the
+# libwifi-hal-mediatek HAL in hardware/mediatek/wlan/wifi_hal.
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     hostapd \
     wpa_supplicant \
-    libwifi-hal-wrapper:64
+    libwifi-hal-mediatek \
+    wlan_assistant
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi) \
