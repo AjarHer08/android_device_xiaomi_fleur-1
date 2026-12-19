@@ -82,8 +82,10 @@ AB_OTA_PARTITIONS += \
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_DTBOIMG_PARTITION_SIZE := 8388608
 
-# Kernel
-TARGET_KERNEL_NO_GCC := true
+# Kernel (Linux 4.19.325, HyperOS V816.0.9.0.TKEMIXM firmware)
+# LineageOS 24.0 always builds the kernel with LLVM (LLVM=1 LLVM_IAS=1) and the
+# default prebuilt clang. TARGET_KERNEL_NO_GCC is no longer read by vendor/lineage.
+# KERNEL_LTO is still handled by vendor/lineage/build/tasks/kernel.mk.
 TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6781
 TARGET_KERNEL_CONFIG := fleur_defconfig
 BOARD_KERNEL_IMAGE_NAME := Image.gz
