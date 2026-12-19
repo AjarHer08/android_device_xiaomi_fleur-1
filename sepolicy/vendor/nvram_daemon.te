@@ -1,1 +1,4 @@
 allow nvram_daemon persist_data_file:dir { search };
+
+# Allow nvram_daemon to set vendor_mtk_radio_prop
+set_prop(nvram_daemon, vendor_mtk_radio_prop)
