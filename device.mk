@@ -38,12 +38,14 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
-    hardware/google/pixel \
     hardware/google/interfaces \
+    hardware/google/pixel \
+    hardware/google/pixel/pixelstats \
+    hardware/google/pixel/power-libperfmgr \
+    hardware/google/pixel/thermal \
+    hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
-    hardware/mediatek/libaedv \
     hardware/mediatek/libmtkperf_client \
-    hardware/mediatek/wlan/wifi_hal \
     hardware/xiaomi
 
 # VINTF
@@ -153,10 +155,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     com.android.hardware.drm.clearkey
 
-# FastbootD
+# FastbootD (vendor/lineage adds fastbootd itself since lineage-24.0)
 PRODUCT_PACKAGES += \
-    android.hardware.fastboot-service.example_recovery \
-    fastbootd
+    android.hardware.fastboot-service.example_recovery
 
 # Fingerprint
 PRODUCT_PACKAGES += \
@@ -216,8 +217,9 @@ PRODUCT_PACKAGES += \
 # Media
 # The MTK Codec2 service was removed from LineageOS hardware/mediatek in 24.0;
 # it is built from device/xiaomi/fleur/codec2 (ported from hardware/mediatek 23.2).
-$(call soong_config_set_bool,android_hardware_mediatek_codec2,link_v33_libstagefright_foundation,true)
-
+# frameworks/av 24.0 no longer defines libstagefright_foundation-v33, so the
+# android_hardware_mediatek_codec2 link_v33_libstagefright_foundation variable
+# is left unset (default false), as on other MTK lineage-24.0 ports.
 PRODUCT_PACKAGES += \
     android.hardware.media.c2-mtk-service
 
@@ -347,13 +349,14 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator.service.fleur
 
 # WiFi
-# hardware/mediatek 24.0 replaced the libwifi-hal-wrapper helper with the
-# libwifi-hal-mediatek HAL in hardware/mediatek/wlan/wifi_hal.
+# The stock libwifi-hal-mtk.so predates the Android 14 QPR2 wifi_hal_fn layout,
+# so the libwifi-hal-wrapper helper (removed from upstream hardware/mediatek
+# 24.0) is carried in-tree, like on other MTK lineage-24.0 ports.
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     hostapd \
     wpa_supplicant \
-    libwifi-hal-mediatek \
+    libwifi-hal-wrapper:64 \
     wlan_assistant
 
 PRODUCT_COPY_FILES += \
