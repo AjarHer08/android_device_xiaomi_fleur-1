@@ -605,7 +605,6 @@ typedef struct {
 #ifndef USE_PRE_U_QPR2_STRUCT
     /**@brief wifi_virtual_interface_create_with_vendor_data
      * Create new virtual interface using vendor data.
-     * Create new virtual interface using vendor data.
      * @param handle: global wifi_handle
      * @param ifname: name of interface to be created.
      * @param iface_type: one of interface types from wifi_interface_type.
