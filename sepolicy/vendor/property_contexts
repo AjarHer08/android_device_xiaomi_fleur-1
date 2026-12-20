@@ -1,2 +1,19 @@
-# Properties
-ro.vendor.oem.        u:object_r:vendor_oem_prop:s0
+# Camera
+persist.vendor.camera. u:object_r:vendor_camera_persist_prop:s0
+vendor.camera. u:object_r:vendor_camera_prop:s0
+vendor.debug. u:object_r:vendor_camera_prop:s0
+
+# Dynamic sensor: labelled by sepolicy_vndr 24.0
+
+# Fingerprint
+persist.vendor.sys.fp. u:object_r:vendor_fp_prop:s0
+persist.vendor.fingerprint. u:object_r:vendor_fp_prop:s0
+vendor.sys.fp u:object_r:vendor_fp_prop:s0
+vendor.sys.fp. u:object_r:vendor_fp_prop:s0
+
+# RIL
+ro.vendor.oem. u:object_r:vendor_mtk_radio_prop:s0
+# ro.vendor.vt. is labelled by sepolicy_vndr 24.0 (vendor_mtk_vendor_vt_prop).
+
+# Thermal
+vendor.sys.thermal.     u:object_r:vendor_thermal_engine_prop:s0

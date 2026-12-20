@@ -15,9 +15,6 @@ genfscon sysfs /devices/platform/1100a000.spi0/spi_master/spi0/spi0.0/authen_fd/
 genfscon sysfs /devices/platform/14000000.dispsys_config/drm/card0/card0-DSI-1/panel_event u:object_r:vendor_sysfs_panel:s0
 genfscon sysfs /devices/platform/14000000.dispsys_config/drm/card0/card0-DSI-1/panel_info u:object_r:vendor_sysfs_panel:s0
 genfscon sysfs /devices/platform/14000000.dispsys_config/idle_state u:object_r:vendor_sysfs_panel:s0
-genfscon sysfs /devices/platform/13000000.mali/dvfs_period u:object_r:sysfs_gpu:s0
-genfscon sysfs /devices/platform/13000000.mali/js_ctx_scheduling_mode u:object_r:sysfs_gpu:s0
-genfscon sysfs /devices/platform/13000000.mali/js_scheduling_period u:object_r:sysfs_gpu:s0
 
 # Health
 genfscon sysfs /devices/platform/battery/power_supply/battery u:object_r:sysfs_batteryinfo:s0
@@ -40,15 +37,14 @@ genfscon sysfs /devices/platform/aw8622/activate u:object_r:vendor_sysfs_aw8622:
 genfscon sysfs /devices/platform/aw8622/duration u:object_r:vendor_sysfs_aw8622:s0
 
 # Wakeup (https://lkml.org/lkml/2019/8/6/1275)
-genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt6358-rtc/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt635x-auxadc/wakeup u:object_r:sysfs_wakeup:s0
+# mt6358-rtc and mt635x-auxadc wakeup are labelled by sepolicy_vndr 24.0.
 genfscon sysfs /devices/platform/10600000.adsp_core0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11004000.i2c7/i2c-7/7-0008/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1100a000.spi0/spi_master/spi0/spi0.0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11016000.i2c5/i2c-5/5-0066/power_supply/bq2597x-standalone/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11016000.i2c5/i2c-5/5-0066/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11019000.i2c9/i2c-9/9-004e/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/15020000.imgsys_config/wakeup u:object_r:sysfs_wakeup:s0
+# 15020000.imgsys_config wakeup is labelled by sepolicy_vndr 24.0.
 genfscon sysfs /devices/platform/1a000000.camisp/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/battery/power_supply/bms/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/maxim_ds28e16/power_supply/batt_verify/wakeup u:object_r:sysfs_wakeup:s0
