@@ -42,7 +42,6 @@ typedef struct {
     wifi_error (*wifi_set_link_stats)(wifi_interface_handle, wifi_link_layer_params);
     wifi_error (*wifi_get_link_stats)(wifi_request_id, wifi_interface_handle,
                                       wifi_stats_result_handler);
-    wifi_error (*wifi_clear_link_stats)(wifi_interface_handle, u32, u32*, u8, u8*);
     wifi_error (*wifi_get_valid_channels)(wifi_interface_handle, int, int, wifi_channel*, int*);
     wifi_error (*wifi_rtt_range_request)(wifi_request_id, wifi_interface_handle, unsigned,
                                          wifi_rtt_config[], wifi_rtt_event_handler);
@@ -315,6 +314,7 @@ typedef struct {
                                            int session_id);
     /**
      * Resume a suspended TWT session.
+     *
      * Supported only if wifi_twt_session.is_suspendable is set. Results in asynchronous callback
      * wifi_twt_events.on_twt_session_resume on success or wifi_twt_events.on_twt_failure with
      * error code.
